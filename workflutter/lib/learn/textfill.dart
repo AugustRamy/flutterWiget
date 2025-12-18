@@ -11,8 +11,12 @@ class Textfill extends StatefulWidget {
   State<Textfill> createState() => _TextfillState();
 }
 
+final _formKey = GlobalKey<FormState>();
+
 class _TextfillState extends State<Textfill> {
   bool _obscureText = true;
+  String? _phone;
+  String? _email;
   @override
   void initState() {
     super.initState();
@@ -106,81 +110,106 @@ class _TextfillState extends State<Textfill> {
                 ),
               ),
             ),
-            SizedBox(height: 20),
-            Text("Input ", style: TextStyle(fontSize: 32)),
-            SizedBox(height: 20),
-            TextFormField(
-              autovalidateMode: AutovalidateMode.onUserInteraction,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Please enter some text';
-                }
-                final phoneRegx = RegExp(r'^[0-9]{8,10}$');
-                if (!phoneRegx.hasMatch(value)) {
-                  return 'Please enter a valid 10-digit phone number';
-                }
-                return null;
-              },
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: "Phone Number",
-                hintText: "0123456789",
-                prefixIcon: Icon(Icons.local_phone),
-                suffixIcon: IconButton(
-                  onPressed: () {
-                    setState(() {
-                      _obscureText = !_obscureText;
-                    });
-                  },
-                  icon: _obscureText
-                      ? Icon(Icons.visibility_off)
-                      : Icon(Icons.visibility),
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(50.0),
-                ),
-              ),
-            ),
-            SizedBox(height: 20),
-            Text("Email ", style: TextStyle(fontSize: 32)),
+            SizedBox(height: 15),
+            Form(
+              key: _formKey,
+              child: Column(
+                children: [
+                  Text("Input ", style: TextStyle(fontSize: 15)),
+                  SizedBox(height: 15),
+                  Column(
+                    children: [
+                      TextFormField(
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter some text';
+                          }
+                          final phoneRegx = RegExp(r'^[0-9]{8,10}$');
+                          if (!phoneRegx.hasMatch(value)) {
+                            return 'Please enter a valid 10-digit phone number';
+                          }
+                          _phone = value;
+                          return null;
+                        },
 
-            TextFormField(
-              autovalidateMode: AutovalidateMode.onUserInteraction,
-              validator: (email) {
-                if (email == null || email.isEmpty) {
-                  return 'Please enter some text';
-                }
-                final emailRegx = RegExp(
-                  r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
-                );
-                if (!emailRegx.hasMatch(email)) {
-                  return 'Please enter a valid email address';
-                }
-                return null;
-              },
-              keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(
-                labelText: "Email Address",
-                hintText: "example@example.com",
-                prefixIcon: Icon(Icons.email),
-                suffixIcon: IconButton(
-                  onPressed: () {
-                    setState(() {
-                      _obscureText = !_obscureText;
-                    });
-                  },
-                  icon: _obscureText
-                      ? Icon(Icons.visibility_off)
-                      : Icon(Icons.visibility),
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(50.0),
-                ),
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: "Phone Number",
+                          hintText: "0123456789",
+                          prefixIcon: Icon(Icons.local_phone),
+                          suffixIcon: IconButton(
+                            onPressed: () {
+                              setState(() {
+                                _obscureText = !_obscureText;
+                              });
+                            },
+                            icon: _obscureText
+                                ? Icon(Icons.visibility_off)
+                                : Icon(Icons.visibility),
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(50.0),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 20),
+                  Text("Email ", style: TextStyle(fontSize: 15)),
+
+                  TextFormField(
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
+                    validator: (email) {
+                      if (email == null || email.isEmpty) {
+                        return 'Please enter some text';
+                      }
+                      final emailRegx = RegExp(
+                        r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+                      );
+                      if (!emailRegx.hasMatch(email)) {
+                        return 'Please enter a valid email address';
+                      }
+                      _email = email;
+                      return null;
+                    },
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: InputDecoration(
+                      labelText: "Email Address",
+                      hintText: "example@example.com",
+                      prefixIcon: Icon(Icons.email),
+                      suffixIcon: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            _obscureText = !_obscureText;
+                          });
+                        },
+                        icon: _obscureText
+                            ? Icon(Icons.visibility_off)
+                            : Icon(Icons.visibility),
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(50.0),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 30),
+                  ElevatedButton(
+                    onPressed: _onEvlevetionbtn,
+                    child: Text("Submit"),
+                  ),
+                ],
               ),
             ),
           ],
         ),
       ),
     );
+  }
+
+  _onEvlevetionbtn() {
+    if (_formKey.currentState?.validate() == false) return;
+    print(" Phone number $_phone ");
+    print(" Email address $_email ");
   }
 }
