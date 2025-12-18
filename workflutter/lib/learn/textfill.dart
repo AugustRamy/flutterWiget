@@ -82,12 +82,87 @@ class _TextfillState extends State<Textfill> {
                 if (value == null || value.isEmpty) {
                   return 'Please enter some text';
                 }
+                if (value.length < 6) {
+                  return 'Password must be at least 6 characters long';
+                }
                 return null;
               },
               decoration: InputDecoration(
                 labelText: "Password",
                 hintText: "12345",
                 prefixIcon: Icon(Icons.lock),
+                suffixIcon: IconButton(
+                  onPressed: () {
+                    setState(() {
+                      _obscureText = !_obscureText;
+                    });
+                  },
+                  icon: _obscureText
+                      ? Icon(Icons.visibility_off)
+                      : Icon(Icons.visibility),
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(50.0),
+                ),
+              ),
+            ),
+            SizedBox(height: 20),
+            Text("Input ", style: TextStyle(fontSize: 32)),
+            SizedBox(height: 20),
+            TextFormField(
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter some text';
+                }
+                final phoneRegx = RegExp(r'^[0-9]{8,10}$');
+                if (!phoneRegx.hasMatch(value)) {
+                  return 'Please enter a valid 10-digit phone number';
+                }
+                return null;
+              },
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(
+                labelText: "Phone Number",
+                hintText: "0123456789",
+                prefixIcon: Icon(Icons.local_phone),
+                suffixIcon: IconButton(
+                  onPressed: () {
+                    setState(() {
+                      _obscureText = !_obscureText;
+                    });
+                  },
+                  icon: _obscureText
+                      ? Icon(Icons.visibility_off)
+                      : Icon(Icons.visibility),
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(50.0),
+                ),
+              ),
+            ),
+            SizedBox(height: 20),
+            Text("Email ", style: TextStyle(fontSize: 32)),
+
+            TextFormField(
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              validator: (email) {
+                if (email == null || email.isEmpty) {
+                  return 'Please enter some text';
+                }
+                final emailRegx = RegExp(
+                  r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+                );
+                if (!emailRegx.hasMatch(email)) {
+                  return 'Please enter a valid email address';
+                }
+                return null;
+              },
+              keyboardType: TextInputType.emailAddress,
+              decoration: InputDecoration(
+                labelText: "Email Address",
+                hintText: "example@example.com",
+                prefixIcon: Icon(Icons.email),
                 suffixIcon: IconButton(
                   onPressed: () {
                     setState(() {
