@@ -17,6 +17,7 @@ class _TextfillState extends State<Textfill> {
   bool _obscureText = true;
   String? _phone;
   String? _email;
+  bool _isValidate = false;
   @override
   void initState() {
     super.initState();
@@ -155,7 +156,7 @@ class _TextfillState extends State<Textfill> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 15),
                   Text("Email ", style: TextStyle(fontSize: 15)),
 
                   TextFormField(
@@ -193,7 +194,7 @@ class _TextfillState extends State<Textfill> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 30),
+                  SizedBox(height: 15),
                   ElevatedButton(
                     onPressed: _onEvlevetionbtn,
                     child: Text("Submit"),
@@ -201,15 +202,27 @@ class _TextfillState extends State<Textfill> {
                 ],
               ),
             ),
+            !_isValidate
+                ? SizedBox.shrink()
+                : Text("Phone: $_phone , Email: $_email"),
           ],
         ),
       ),
     );
   }
 
+  _issValidate({required bool isvalidateContainvalue}) {
+    setState(() {
+      _isValidate = isvalidateContainvalue;
+    });
+  }
+
   _onEvlevetionbtn() {
     if (_formKey.currentState?.validate() == false) return;
+    print("is form key $_formKey");
+    _issValidate(isvalidateContainvalue: false);
     print(" Phone number $_phone ");
     print(" Email address $_email ");
+    _issValidate(isvalidateContainvalue: true);
   }
 }
