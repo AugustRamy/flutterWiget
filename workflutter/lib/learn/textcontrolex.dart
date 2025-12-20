@@ -1,0 +1,116 @@
+import 'dart:convert';
+import 'package:flutter/material.dart';
+//fix api
+// import 'package:http/htttp.dart' as http;
+
+void main(List<String> args) {
+  runApp(ExerciseSearchbar());
+}
+
+class ExerciseSearchbar extends StatefulWidget {
+  const ExerciseSearchbar({super.key});
+
+  @override
+  State<ExerciseSearchbar> createState() => _ExerciseSearchbarState();
+}
+
+class _ExerciseSearchbarState extends State<ExerciseSearchbar> {
+  final TextEditingController _searchController = TextEditingController();
+  bool _showClearIcon = false;
+  @override
+  void initState() {
+    _searchController.text = '123';
+    _searchController.addListener(() {
+      setState(() {
+        if (_searchController.text.isNotEmpty) {
+          _showClearIcon = true;
+        } else {
+          _showClearIcon = false;
+        }
+      });
+    });
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Exercise Search Bar')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            const Text('Search for Exercises'),
+            const SizedBox(height: 20),
+            TextFormField(
+              controller: _searchController,
+              enabled: true,
+              decoration: InputDecoration(
+                hintText: 'Enter exercise name',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _showClearIcon
+                    ? IconButton(
+                        icon: const Icon(Icons.clear),
+                        onPressed: () {
+                          _searchController.clear();
+                        },
+                      )
+                    : null,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(50),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(50),
+                  borderSide: const BorderSide(color: Colors.blue),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(50),
+                  borderSide: const BorderSide(color: Colors.green),
+                ),
+              ),
+            ),
+            SizedBox(height: 20),
+            TextButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => ResultScreen()),
+                );
+              },
+              child: const Text('Search'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class ResultScreen extends StatefulWidget {
+  const ResultScreen({super.key});
+
+  @override
+  State<ResultScreen> createState() => _ResultScreenState();
+}
+
+class _ResultScreenState extends State<ResultScreen> {
+  @override 
+  void initState(){
+    print("initstate => ResultScreen");
+    super.initState();
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+     appBar: AppBar(
+      title: Text("Result"),
+      centerTitle: true,
+      leading: BackButton(
+        onPressed: () {
+        Navigator.pop(context);
+        },
+      ),
+     ),
+    );
+  }
+}
