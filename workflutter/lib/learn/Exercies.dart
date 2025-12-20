@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:http/http.dart' as http; 
+import 'package:http/http.dart' as http;
+
 void main(List<String> args) {
   runApp(MaterialApp(home: ExerciesSearchbar()));
 }
@@ -156,34 +156,58 @@ class _RandomuserState extends State<Randomuser> {
   String? _email;
   @override
   void initState() {
-    super.initState();
     fetchUserInfo();
-  } 
-  Future<Map<String,dynamic>> fetchUserInfo() async {
+    super.initState();
+  }
+
+  Future<Map<String, dynamic>> fetchUserInfo() async {
     try {
       final apiurl = "https://randomuser.me/api/?inc=name,email";
-      final response  = await http.get(Uri.parse(apiurl));
-      await Future.delayed(Duration(mu));
-      if (response.statusCode == 200){
+      final response = await http.get(Uri.parse(apiurl));
+      await Future.delayed(Durations.medium4);
+      if (response.statusCode == 200) {
         final bodyResponse = response.body;
-        final bodySerialize = jsonDecode(bodyResponse) as Map<String,dynamic>;
+        final bodySerialize = jsonDecode(bodyResponse) as Map<String, dynamic>;
         final results = bodySerialize['result'];
         print("bodyresponse : $bodyResponse");
-        print("Results : ${bodySerialize ['results']}");
-        if (results.lenght == 0) return{};
+        print("Results : ${bodySerialize['results']}");
+        if (results.length == 0) return {};
         final items = results[0];
         print("Item : $items");
-        print("  final name  ${items['name']['first']} ${items['name']['last']} ${items['name']['email']}");
-          final name ='${items['name']['first']} ${items['name']['last']}${items['name']['email']}';
+        print(
+          "  final name  ${items['name']['first']} ${items['name']['last']} ${items['name']['email']}",
+        );
+        final name =
+            "${items['name']['little']} ${items['name']['first']}${items['name']['last']}";
+        print(" Email ${items['name']['email']}");
+        final email = "${items['name']['email']}";
+        _name = name;
+        _email = email;
+        _isloading = false;
+        setState(() {});
       }
+      return {};
+    } catch (e) {
+      setState(() {
+        _isloading = false;
+        _isError = true;
+        _erorrDecs = e.toString();
+      });
+      return {};
     }
-  
+  }
+
+  _buildView() {
+    if (_isError) return Center(child: Text("Erorr : $_erorrDecs"));
+    if (_isloading) return Center(child: CircularProgressIndicator());
+    return Column(children: [Text("Name $_name"), Text("Eamil : $_email")]);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(" Random User "), centerTitle: true),
+      body: _buildView(),
     );
   }
 }
