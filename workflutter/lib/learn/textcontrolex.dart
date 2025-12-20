@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 //fix api
-// import 'package:http/htttp.dart' as http;
+import 'package:http/http.dart' as http;
 
 void main(List<String> args) {
-  runApp(ExerciseSearchbar());
+  runApp(MaterialApp(home: ExerciseSearchbar()));
 }
 
 class ExerciseSearchbar extends StatefulWidget {
@@ -30,6 +30,12 @@ class _ExerciseSearchbarState extends State<ExerciseSearchbar> {
       });
     });
     super.initState();
+  }
+  @override
+  void depose(){
+    _searchController.dispose();
+    _searchController.removeListener(() {});
+    super.dispose();
   }
 
   @override
@@ -94,23 +100,71 @@ class ResultScreen extends StatefulWidget {
 }
 
 class _ResultScreenState extends State<ResultScreen> {
-  @override 
-  void initState(){
+  @override
+  void initState() {
     print("initstate => ResultScreen");
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-     appBar: AppBar(
-      title: Text("Result"),
-      centerTitle: true,
-      leading: BackButton(
-        onPressed: () {
-        Navigator.pop(context);
-        },
+      appBar: AppBar(
+        title: Text("Result"),
+        centerTitle: true,
+        leading: BackButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
       ),
-     ),
+      body: Center(
+        child: Text(
+          "Sucees",
+          style: TextStyle(color: Colors.cyan, fontSize: 45),
+        ),
+      ),
+    );
+  }
+}
+
+
+class RadomUser extends StatefulWidget {
+  const RadomUser({super.key});
+
+  @override
+  State<RadomUser> createState() => _RadomUserState();
+}
+
+class _RadomUserState extends State<RadomUser> {
+  @override
+  Widget build(BuildContext context) {
+    bool _isloading = true;
+    bool _isError = false;
+    String? _erroDoesc;
+    String? _name;
+    String? _email;
+
+    @override
+    void initState(){
+      fectInfouser();
+      super.initState();
+    }
+    Future<Map<String,dynamic>> fectInfouser() async{ 
+      try{
+        final apiUrl = "https://randomuser.me/api/?inc=name,email";
+        final response = await http.get(Uri.parse(apiUrl));
+        await.Future.delayed(Duration.medium4);
+      }
+      catch{
+
+      }
+    }
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Randaom User"),
+        centerTitle: true,
+      ),
     );
   }
 }
